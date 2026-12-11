@@ -1,69 +1,154 @@
-# CodeIgniter 4 Application Starter
+# Tech News Management System
 
-## What is CodeIgniter?
+A web-based news management application built using **CodeIgniter 4**, PHP, and MySQL. It allows users to read news articles and provides role-based functionality for authors, editors, and administrators to manage news content.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+## Features
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+### Authentication and User Management
+- User registration and login.
+- Role-based access control.
+- Reader, Author, Editor, and Admin roles.
+- Account activation and deactivation.
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+### News Management
+- Create, edit, view, and delete news articles.
+- Upload article images.
+- Manage article categories.
+- Search articles by title.
+- Filter articles by category.
+- Pagination for news listings.
+- Draft, Pending, and Published article statuses.
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+### Author Features
+- Author profiles.
+- View author information.
+- Manage personal articles.
+- Restrict authors to managing their own articles.
 
-## Installation & updates
+### Editor Features
+- Review pending articles.
+- Publish articles.
+- Return articles to draft status.
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+### Admin Features
+- Manage registered users.
+- Change user roles.
+- Activate or deactivate accounts.
+- Manage news categories.
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+### User Interface
+- Responsive Bootstrap 5 design.
+- News article cards.
+- Shared navigation and footer.
+- Role-based dashboards.
 
-## Setup
+## Technology Stack
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+| Technology | Purpose |
+|---|---|
+| PHP | Backend development |
+| CodeIgniter 4 | PHP framework |
+| MySQL / MariaDB | Database |
+| HTML5 | Page structure |
+| CSS3 | Styling |
+| Bootstrap 5 | Responsive UI |
+| JavaScript | Frontend interactions |
+| Composer | PHP dependency management |
 
-## Important Change with index.php
+## Project Structure
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+```text
+ci-news/
+├── app/
+│   ├── Config/
+│   ├── Controllers/
+│   ├── Database/
+│   │   └── Migrations/
+│   ├── Filters/
+│   ├── Models/
+│   └── Views/
+├── public/
+│   └── uploads/
+│       └── news/
+├── tests/
+├── writable/
+├── .env.example
+├── composer.json
+├── spark
+└── README.md
+```
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+## Installation and Setup
 
-**Please** read the user guide for a better explanation of how CI4 works!
+### 1. Clone the Repository
 
-## Repository Management
+```bash
+git clone https://github.com/Vijay12345-hue/tech-news-management-system-using-codeigniter-.git
+```
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+### 2. Open the Project
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+```bash
+cd tech-news-management-system-using-codeigniter-
+```
 
-## Server Requirements
+### 3. Install Dependencies
 
-PHP version 8.2 or higher is required, with the following extensions installed:
+```bash
+composer install
+```
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+### 4. Configure Environment
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
+Copy `.env.example` and rename the copied file to `.env`.
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+For Windows PowerShell:
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+```powershell
+Copy-Item .env.example .env
+```
+
+Update the database configuration in `.env` according to your local MySQL setup.
+
+### 5. Create the Database
+
+Create a MySQL database named:
+
+```sql
+CREATE DATABASE ci4tutorial;
+```
+
+### 6. Run Database Migrations
+
+```bash
+php spark migrate
+```
+
+### 7. Start the Development Server
+
+```bash
+php spark serve
+```
+
+Open the application in your browser:
+
+```text
+http://localhost:8080
+```
+
+## Security Notes
+
+- Keep your `.env` file private.
+- Never commit database passwords or other credentials.
+- Uploaded article images and local environment files are excluded through `.gitignore`.
+- Configure a production environment before deployment.
+
+## Author
+
+**Vijay G N**
+
+GitHub: [Vijay12345-hue](https://github.com/Vijay12345-hue)
+
+## License
+
+See the [LICENSE](LICENSE) file for details.
